@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>System Interface</title>
+  <link rel="stylesheet" href="libs/flickity.min.css">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" id="theme-link" href="style.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="awakening-overlay"></div>
+
+  <div id="onboarding-container" class="onboarding-container">
+    <div class="onboarding-panel">
+      <div id="onboarding-step-name" class="onboarding-step">
+        <h2 class="onboarding-title">[ SYSTEM INITIALIZATION ]</h2>
+        <p class="onboarding-desc">Pengguna baru terdeteksi. Masukkan nama Hunter untuk memulai.</p>
+        <input type="text" id="onboarding-name-input" class="onboarding-input" placeholder="ENTER YOUR NAME" maxlength="16" autocomplete="off">
+        <button class="btn-onboarding-next" id="onboarding-name-next" disabled>NEXT</button>
+      </div>
+
+      <div id="onboarding-step-pin" class="onboarding-step" style="display:none;">
+        <h2 class="onboarding-title">[ SET ACCESS CODE ]</h2>
+        <p class="onboarding-desc">Tentukan 4 digit kode akses pribadi Anda. Kode ini akan digunakan untuk membuka System Interface.</p>
+        <div class="onboarding-pin-display">
+          <div class="code" id="onboarding-pin-code">0000</div>
+        </div>
+        <div class="rows" id="onboarding-pin-rows">
+          <div class="row">
+            <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+          </div>
+          <div class="row">
+            <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+          </div>
+          <div class="row">
+            <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+          </div>
+          <div class="row">
+            <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+          </div>
+        </div>
+        <button class="btn-onboarding-next" id="onboarding-pin-confirm">CONFIRM & ENTER</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lock-screen-container" class="lock-screen-hidden">
+    <div class="lock">
+      <div class="screen">
+        <div class="code">0000</div>
+        <div class="status">LOCKED</div>
+        <div class="scanlines"></div>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+        </div>
+        <div class="row">
+          <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+        </div>
+        <div class="row">
+          <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+        </div>
+        <div class="row">
+          <div class="cell"><div class="text">0</div></div><div class="cell"><div class="text">1</div></div><div class="cell"><div class="text">2</div></div><div class="cell"><div class="text">3</div></div><div class="cell"><div class="text">4</div></div><div class="cell"><div class="text">5</div></div><div class="cell"><div class="text">6</div></div><div class="cell"><div class="text">7</div></div><div class="cell"><div class="text">8</div></div><div class="cell"><div class="text">9</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="info"><p>ENTER YOUR <strong>4-DIGIT ACCESS CODE</strong> TO PROCEED</p></div>
+  </div>
+
+  <div id="system-ui" class="system-interface">
+    <div class="layout-grid">
+
+      <div class="main-content">
+
+        <!-- PROFILE SECTION - paling atas -->
+        <div class="glass-panel profile-section">
+          <div class="image-box" onclick="handleProfileClick()">
+            <img src="character.png" alt="Profile Image">
+          </div>
+          <h2 id="char-name"></h2>
+          <p id="char-job"></p>
+          <p id="char-title"></p>
+          <div class="level-box">
+            <span id="char-level"></span>
+            <div class="progress-container">
+              <div id="level-progress-bar" class="progress-fill"></div>
+            </div>
+            <small id="level-progress-text"></small>
+          </div>
+        </div>
+
+        <!-- STATUS WINDOW -->
+        <div class="glass-panel status-window">
+          <div class="window-header">STATUS WINDOW <span id="points-display"></span></div>
+          <div id="stats-container"></div>
+        </div>
+
+        <!-- DAILY TRAINING -->
+        <div class="glass-panel quest-window">
+          <div class="window-header" onclick="toggleQuest()">
+            <span id="quest-header-title">DAILY TRAINING</span>
+            <span id="quest-timer"></span>
+          </div>
+          <div class="quest-progress-container">
+            <div id="quest-total-progress" class="progress-fill"></div>
+          </div>
+          <div id="quest-container"></div>
+        </div>
+
+        <!-- ACTIVE SKILL TRACER -->
+        <div class="glass-panel active-skill-window">
+          <div class="window-header">ACTIVE SKILL TRACER <span id="active-skill-count"></span></div>
+          <div id="active-skills-container"><p class="no-active-skill-msg">// No skill active &mdash; click the skill row to activate</p></div>
+        </div>
+
+        <!-- LIST SKILL -->
+        <div class="glass-panel skills-window">
+          <div class="window-header">LIST SKILL</div>
+          <div id="skills-container"></div>
+        </div>
+
+        <!-- SYSTEM LOGS -->
+        <div class="glass-panel history-window">
+          <div class="window-header" onclick="toggleHistory()">
+            <span>SYSTEM LOGS</span>
+            <span style="font-size: 0.75rem; color: #64748b; letter-spacing: 0;">[ CLICK TO TOGGLE ]</span>
+          </div>
+          <div id="history-container" class="history-content-hidden"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="sys-notification" class="sys-notif">
+      <h3 id="notif-title"></h3>
+      <p id="notif-message"></p>
+      <button onclick="closeNotification()">CONFIRM</button>
+    </div>
+  </div>
+
+  <div id="skill-modal" class="modal-overlay">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h2 id="modal-skill-name">Skill Name</h2>
+      <p id="modal-skill-desc">Deskripsi skill akan muncul di sini.</p>
+      <button class="btn-close-modal" onclick="closeSkillModal()">CLOSE</button>
+    </div>
+  </div>
+
+  <div id="admin-modal" class="modal-overlay">
+    <div class="modal-content admin-content" onclick="event.stopPropagation()">
+      <h2 style="color: var(--neon-red); text-shadow: 0 0 10px var(--neon-red); font-size: 1.2rem;">[ ADMINISTRATOR ACCESS ]</h2>
+      <hr style="border: 0; border-top: 1px solid var(--neon-red); margin: 15px 0;">
+
+      <div id="admin-main-menu" class="admin-menu-container">
+        <button class="btn-admin-action" onclick="showChangeNameUI()">✏️ CHANGE NAME</button>
+        <button class="btn-admin-action" onclick="showChangeCharacterUI()">🧙 CHANGE CHARACTER</button>
+        <button class="btn-admin-action" onclick="exportData()">💾 BACKUP DATA</button>
+        <button class="btn-admin-action" onclick="document.getElementById('import-file').click(); closeAdminModal();">📂 RESTORE DATA</button>
+        <button class="btn-admin-action" onclick="showSkillResetMenuUI()">🔄 RESET SKILL</button>
+        <button class="btn-admin-action" onclick="showThemeMenu()">🎨 CHANGE THEME</button>
+        <button class="btn-admin-action penalty-btn" onclick="activatePenaltyZone(); closeAdminModal();">⚠️ TRIGGER PENALTY</button>
+      </div>
+
+      <div id="admin-name-menu" class="admin-menu-container" style="display: none;">
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 10px;">Masukkan nama Hunter baru:</p>
+        <input type="text" id="admin-name-input" class="onboarding-input" maxlength="16" autocomplete="off" style="margin-bottom: 15px;">
+        <button class="btn-admin-action" onclick="saveNewName()">✔ SAVE NAME</button>
+        <button class="btn-admin-action" style="margin-top: 10px; text-align: center;" onclick="backToAdminMenu()">⬅ BACK TO MENU</button>
+      </div>
+
+      <div id="admin-character-menu" class="admin-menu-container" style="display: none;">
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 10px;">Pilih avatar karakter:</p>
+        <div id="admin-character-list" class="admin-character-grid"></div>
+        <button class="btn-admin-action" style="margin-top: 10px; text-align: center;" onclick="backToAdminMenu()">⬅ BACK TO MENU</button>
+      </div>
+
+      <div id="admin-skill-menu" class="admin-menu-container" style="display: none;">
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 10px;">Select skill to reset (LV 1):</p>
+        <div id="admin-skill-list"></div>
+        <button class="btn-admin-action" style="margin-top: 10px; text-align: center;" onclick="backToAdminMenu()">⬅ BACK TO MENU</button>
+      </div>
+
+      <div id="admin-theme-menu" class="admin-menu-container" style="display: none;">
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 10px;">Pilih Tema:</p>
+        <button class="btn-admin-action" onclick="changeTheme('themes/cyber-gold.css')">CYBER GOLD</button>
+        <button class="btn-admin-action" onclick="changeTheme('themes/ocean-blue.css')">OCEAN BLUE</button>
+        <button class="btn-admin-action" onclick="changeTheme('themes/dark-red.css')">DARK RED</button>
+        <button class="btn-admin-action" onclick="changeTheme('style.css')">DEFAULT</button>
+        <button class="btn-admin-action" style="margin-top: 10px;" onclick="backToAdminMenu()">⬅ BACK TO MENU</button>
+      </div>
+
+      <button class="btn-close-modal" onclick="closeAdminModal()">CLOSE PANEL</button>
+    </div>
+  </div>
+
+  <input type="file" id="import-file" style="display:none" onchange="importData(event)">
+
+  <script src="libs/flickity.pkgd.min.js"></script>
+  <script src="libs/howler.min.js"></script>
+  <script src="data.js"></script>
+  <script src="status.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
